@@ -41,6 +41,7 @@ from pages.deals_page import DealsPage
 from pages.electronics_page import ElectronicsPage
 from pages.find_a_gift_page import FindAGiftPage
 from pages.footer_page import FooterPage
+from pages.garden_page import GardenPage
 from pages.gift_cards_page import GiftCardsPage
 from pages.grocery_page import GroceryPage
 from pages.home_page import HomePage
@@ -368,6 +369,11 @@ def find_a_gift_page(sb_page) -> FindAGiftPage:
 @pytest.fixture
 def gift_cards_page(sb_page) -> GiftCardsPage:
     return GiftCardsPage(sb_page)
+
+
+@pytest.fixture
+def garden_page(sb_page) -> GardenPage:
+    return GardenPage(sb_page)
 
 
 @pytest.fixture
