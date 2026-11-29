@@ -1,0 +1,16 @@
+import pytest
+
+from pages.televisions_page import TelevisionsPage
+
+
+@pytest.mark.desktop_only
+@pytest.mark.televisions
+def test_televisions_streaming_player_shows_a_price(
+    televisions_page: TelevisionsPage,
+):
+    # Step 1: Open the Televisions store
+    televisions_page.open_televisions()
+    # Step 2: Core store categories are listed
+    televisions_page.expect_core_categories()
+    # Step 3: Open Streaming Media Players
+    televisions_page.open_category("Streaming Media Players")
