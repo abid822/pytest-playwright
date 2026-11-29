@@ -14,3 +14,5 @@ def test_televisions_streaming_player_shows_a_price(
     televisions_page.expect_core_categories()
     # Step 3: Open Streaming Media Players
     televisions_page.open_category("Streaming Media Players")
+    # Step 4: A product on that page shows a price
+    televisions_page.expect_priced_product()
