@@ -8,6 +8,9 @@ from pages.televisions_page import TelevisionsPage
 def test_televisions_streaming_player_shows_a_price(
     televisions_page: TelevisionsPage,
 ):
+    """Opens Televisions, checks the store categories, and opens
+    Streaming Media Players to see a price.
+    """
     # Step 1: Open the Televisions store
     televisions_page.open_televisions()
     # Step 2: Core store categories are listed

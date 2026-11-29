@@ -246,6 +246,10 @@ STORIES: dict[str, dict[str, str]] = {
         "title": "Health & Household Laundry shows a price",
         "why": "Opens Health & Household, checks the store aisles, and opens Laundry to see a price.",
     },
+    "test_televisions_streaming_player_shows_a_price": {
+        "title": "Televisions Streaming Media Players shows a price",
+        "why": "Opens Televisions, checks the store categories, and opens Streaming Media Players to see a price.",
+    },
     "test_search_result_shows_title_price_and_add_to_cart": {
         "title": "Product page shows a title, price, and Add to cart",
         "why": "Searches for batteries, opens the first result, and checks the title, price, and Add to cart.",
