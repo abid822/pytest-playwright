@@ -73,3 +73,39 @@ class TelevisionsPage(BasePage):
             if link.count() == 0:
                 missing.append(name)
         assert not missing, f"Missing Televisions categories: {missing}"
+
+    def _category_heading(self, name: str):
+        return self.page.get_by_role(
+            "heading", name=re.compile(rf"^\s*{re.escape(name)}\s*$", re.I)
+        )
+
+    def _category_ready(self, name: str) -> bool:
+        try:
+            title = self.page.title() or ""
+            if not re.search(re.escape(name), title, re.I):
+                return False
+            heading = self._category_heading(name)
+            return heading.count() > 0 and heading.first.is_visible()
+        except Exception:
+            return False
+
+    def open_category(self, name: str) -> None:
+        # Step 1: Open that category from the store strip
+        link = self._category_link(name)
+        expect(link).to_be_visible()
+        href = link.get_attribute("href") or ""
+        match = re.search(r"node=(\d+)", href)
+        assert match, f"{name} category link has no node"
+        node = match.group(1)
+        link.click()
+        # Step 2: If the click does not leave the landing page, follow the href
+        self.expect_url_or_follow(re.compile(rf"node={node}(?:&|$)"), href)
+        # The click sometimes lands on a shell: right URL, empty title.
+        # A reload paints the category. A second goto of the same href does not.
+        if not self._category_ready(name):
+            self.page.reload(wait_until="domcontentloaded")
+            self.wait_for_page_load()
+            self.dismiss_continue_shopping()
+        expect(self.page).to_have_url(re.compile(rf"node={node}(?:&|$)"))
+        self.expect_title(re.compile(re.escape(name), re.I))
+        expect(self._category_heading(name).first).to_be_visible()
