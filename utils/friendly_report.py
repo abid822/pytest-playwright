@@ -307,6 +307,7 @@ MARKER_LABELS = {
     "garden": "Patio, Lawn & Garden",
     "health_household": "Health & Household",
     "amazon_devices": "Amazon Devices",
+    "televisions": "Televisions",
     "ci_skip": "Skipped in CI",
     "chromium_only": "Chromium baseline",
     "desktop_only": "Desktop only",
