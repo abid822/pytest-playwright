@@ -6,13 +6,19 @@ from locators.home_locators import LanguageLocators, SearchLocators
 from locators.nav_locators import NavLocators
 from pages.base_page import BasePage
 
-# Tabs we always expect on the top nav (Amazon hides others by region)
+# Tabs we always expect on the top nav (Amazon hides others by region).
+# The deals tab is not in this list. Amazon renames it for a seasonal event.
 CORE_TABS = [
     "Best Sellers",
-    "Today's Deals",
     "Prime",
     "Sell",
 ]
+
+# Today's Deals, or the same slot labeled for the current event.
+DEALS_TAB = re.compile(
+    r"Today's Deals|Cyber Monday|Black Friday|Prime Day",
+    re.I,
+)
 
 # All-menu labels that stay put. The JSON file lists more; those can come
 # and go, and a missing one is printed instead of failed.
@@ -92,7 +98,21 @@ class HomePage(BasePage):
             tab = self.nav_container.get_by_role("link", name=re.compile(name, re.I))
             if tab.count() == 0:
                 missing.append(name)
+        # Step 3: The deals tab is present under its current label.
+        # A seasonal event keeps the today's-deals ref when the words change.
+        if names is None and not self._deals_tab_present():
+            missing.append("Today's Deals")
         assert not missing, f"Missing nav tabs: {missing}"
+
+    def _deals_tab_present(self) -> bool:
+        by_name = self.nav_container.get_by_role("link", name=DEALS_TAB)
+        if by_name.count() > 0:
+            return True
+        by_href = self.nav_container.locator(
+            "a[href*='nav_cs_td'], a[href*='/deals'], a[href*='goldbox'], "
+            "a[href*='cybermonday'], a[href*='blackfriday'], a[href*='primeday']"
+        )
+        return by_href.count() > 0
 
     def open_hamburger_menu(self) -> None:
         # Step 1: Click All / hamburger until the left menu is actually open

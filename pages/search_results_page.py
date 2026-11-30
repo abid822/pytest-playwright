@@ -402,6 +402,19 @@ class SearchResultsPage(BasePage):
                 return card
         return self.results.first
 
+    def _first_visible(self, locator, limit: int = 6):
+        # .first can be the hidden submit. A variation product keeps that
+        # input in the DOM until a size or color is chosen.
+        total = min(locator.count(), limit)
+        for i in range(total):
+            item = locator.nth(i)
+            try:
+                if item.is_visible() and item.is_enabled():
+                    return item
+            except Exception:
+                continue
+        return None
+
     def _add_from_product_page(self) -> bool:
         self.wait_for_page_load()
         self.dismiss_continue_shopping()
@@ -410,21 +423,36 @@ class SearchResultsPage(BasePage):
         pdp_add = self.page.locator("#add-to-cart-button").or_(
             self.page.get_by_role("button", name=re.compile(r"Add to cart", re.I))
         )
-        if pdp_add.count() > 0:
-            self._click_when_ready(pdp_add.first)
+        visible = self._first_visible(pdp_add)
+        if visible is not None:
+            self._click_when_ready(visible)
             self._settle_after_add()
             return True
+        # WebKit sometimes only exposes the submit, which covers a visible label.
+        if pdp_add.count() > 0:
+            label = pdp_add.first.locator(
+                "xpath=ancestor::span[contains(@class,'a-button')][1]"
+            )
+            if label.count() and label.first.is_visible():
+                try:
+                    pdp_add.first.click(force=True, timeout=5000)
+                    self._settle_after_add()
+                    return True
+                except Exception:
+                    pass
         see_offers = self.page.get_by_role(
             "link", name=re.compile(r"See all buying options|See options", re.I)
         )
-        if see_offers.count() == 0:
+        visible_offers = self._first_visible(see_offers)
+        if visible_offers is None:
             return False
-        self._click_when_ready(see_offers.first)
+        self._click_when_ready(visible_offers)
         self.wait_for_page_load()
         offer_add = self.page.get_by_role("button", name=re.compile(r"Add to cart", re.I))
-        expect(offer_add.first).to_be_visible()
-        expect(offer_add.first).to_be_enabled()
-        offer_add.first.click()
+        visible_offer = self._first_visible(offer_add)
+        if visible_offer is None:
+            return False
+        self._click_when_ready(visible_offer)
         self._settle_after_add()
         return True
 
@@ -492,9 +520,11 @@ class SearchResultsPage(BasePage):
             if self._skip_card(card):
                 continue
             add_on_card = self._add_control(card)
-            # Prefer Add to cart on the card itself, once it is visible and enabled
-            if add_on_card.count() > 0:
-                self._click_when_ready(add_on_card.first)
+            # Prefer Add to cart on the card itself, once it is visible and enabled.
+            # A hidden submit (size not chosen yet) is not that control.
+            visible_add = self._first_visible(add_on_card)
+            if visible_add is not None:
+                self._click_when_ready(visible_add)
                 return True
             # Otherwise open the product page
             title = card.locator("h2 a").or_(card.locator("a[href*='/dp/']"))
