@@ -28,7 +28,7 @@ STORIES: dict[str, dict[str, str]] = {
     },
     "test_nav_tabs": {
         "title": "Core store tabs",
-        "why": "Confirms Best Sellers, Today's Deals, Prime, and Sell are in the top nav.",
+        "why": "Confirms Best Sellers, the deals tab, Prime, and Sell are in the top nav. The deals tab may be a seasonal event.",
     },
     "test_invalid_login": {
         "title": "Bad email is rejected",
@@ -84,7 +84,7 @@ STORIES: dict[str, dict[str, str]] = {
     },
     "test_todays_deals_electronics_lists_priced_products": {
         "title": "Today's Deals Electronics lists priced products",
-        "why": "Opens Today's Deals, checks the core filters, and opens Electronics to see priced deal cards.",
+        "why": "Opens Today's Deals or the seasonal event page, checks the core filters, and opens Electronics to see priced deal cards.",
     },
     "test_baby_registry_offers_find_by_name": {
         "title": "Baby Registry can be found by name",
