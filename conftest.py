@@ -48,6 +48,7 @@ from pages.grocery_page import GroceryPage
 from pages.home_page import HomePage
 from pages.new_releases_page import NewReleasesPage
 from pages.registry_page import RegistryPage
+from pages.location_page import LocationPage
 from pages.login_page import LoginPage
 from pages.search_results_page import SearchResultsPage
 from pages.sell_page import SellPage
@@ -196,6 +197,11 @@ def sb_page(browser_context_managed, request):
 @pytest.fixture
 def home_page(sb_page) -> HomePage:
     return HomePage(sb_page)
+
+
+@pytest.fixture
+def location_page(sb_page) -> LocationPage:
+    return LocationPage(sb_page)
 
 
 @pytest.fixture

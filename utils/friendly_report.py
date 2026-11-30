@@ -70,6 +70,10 @@ STORIES: dict[str, dict[str, str]] = {
         "title": "Language settings offer English and Spanish",
         "why": "Opens the header language control and checks that English is selected, Spanish is available, and the choice is not saved.",
     },
+    "test_deliver_to_offers_a_zip_code_and_other_countries": {
+        "title": "Deliver to offers a ZIP code",
+        "why": "Opens Deliver to from the header and checks the ZIP field and ship-outside countries. The location is left unchanged.",
+    },
     "test_best_sellers_electronics_shows_number_one": {
         "title": "Best Sellers Electronics has a #1 product",
         "why": "Opens Best Sellers, checks core departments, and opens Electronics to see the ranked #1 product.",
@@ -266,6 +270,7 @@ MARKER_LABELS = {
     "search": "Search",
     "footer": "Footer",
     "language": "Language",
+    "location": "Deliver to",
     "bestsellers": "Best Sellers",
     "help": "Customer Service",
     "deals": "Today's Deals",
