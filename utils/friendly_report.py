@@ -258,6 +258,10 @@ STORIES: dict[str, dict[str, str]] = {
         "title": "Amazon Outlet Kitchen shows a price",
         "why": "Opens Amazon Outlet, checks the store departments, and opens Kitchen to see a price.",
     },
+    "test_subscribe_save_grocery_shows_a_price": {
+        "title": "Subscribe & Save Grocery shows a price",
+        "why": "Opens Subscribe & Save, checks the store categories, and opens Grocery to see a price.",
+    },
     "test_search_result_shows_title_price_and_add_to_cart": {
         "title": "Product page shows a title, price, and Add to cart",
         "why": "Searches for batteries, opens the first result, and checks the title, price, and Add to cart.",
@@ -322,6 +326,7 @@ MARKER_LABELS = {
     "amazon_devices": "Amazon Devices",
     "televisions": "Televisions",
     "outlet": "Amazon Outlet",
+    "subscribe_save": "Subscribe & Save",
     "ci_skip": "Skipped in CI",
     "chromium_only": "Chromium baseline",
     "desktop_only": "Desktop only",
