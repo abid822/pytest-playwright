@@ -55,6 +55,7 @@ from pages.sell_page import SellPage
 from pages.smart_home_page import SmartHomePage
 from pages.software_page import SoftwarePage
 from pages.sports_page import SportsPage
+from pages.subscribe_save_page import SubscribeSavePage
 from pages.tools_page import ToolsPage
 from pages.televisions_page import TelevisionsPage
 from pages.toys_page import ToysPage
@@ -228,6 +229,11 @@ def software_page(sb_page) -> SoftwarePage:
 @pytest.fixture
 def sports_page(sb_page) -> SportsPage:
     return SportsPage(sb_page)
+
+
+@pytest.fixture
+def subscribe_save_page(sb_page) -> SubscribeSavePage:
+    return SubscribeSavePage(sb_page)
 
 
 @pytest.fixture
