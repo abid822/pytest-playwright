@@ -37,6 +37,7 @@ from pages.handmade_page import HandmadePage
 from pages.industrial_page import IndustrialPage
 from pages.prime_video_page import PrimeVideoPage
 from pages.renewed_page import RenewedPage
+from pages.resale_page import ResalePage
 from pages.customer_service_page import CustomerServicePage
 from pages.deals_page import DealsPage
 from pages.electronics_page import ElectronicsPage
@@ -477,6 +478,11 @@ def prime_video_page(sb_page) -> PrimeVideoPage:
 @pytest.fixture
 def renewed_page(sb_page) -> RenewedPage:
     return RenewedPage(sb_page)
+
+
+@pytest.fixture
+def resale_page(sb_page) -> ResalePage:
+    return ResalePage(sb_page)
 
 
 @pytest.fixture
