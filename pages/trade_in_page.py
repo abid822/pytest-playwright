@@ -72,3 +72,12 @@ class TradeInPage(BasePage):
         heading = self._heading("Shop now and save with Trade-in")
         heading.scroll_into_view_if_needed()
         expect(heading).to_be_visible()
+
+    def expect_priced_product(self) -> None:
+        # A device in the shop row shows a dollar price.
+        price = self.page.locator(TradeInLocators.PRODUCT_PRICE).first
+        expect(price).to_be_attached()
+        text = " ".join((price.text_content() or "").split())
+        assert re.search(r"\$\s*\d", text), (
+            f"Trade-In product has no price: {text!r}"
+        )

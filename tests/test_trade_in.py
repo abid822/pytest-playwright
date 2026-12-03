@@ -13,3 +13,5 @@ def test_trade_in_device_shows_a_price(trade_in_page: TradeInPage):
     trade_in_page.expect_core_steps()
     # Step 3: The shop row is on the page
     trade_in_page.expect_shop_section()
+    # Step 4: A device in that row shows a price
+    trade_in_page.expect_priced_product()
