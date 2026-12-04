@@ -18,6 +18,7 @@ from pages.amazon_devices_page import AmazonDevicesPage
 from pages.amazon_kids_page import AmazonKidsPage
 from pages.amazon_home_page import AmazonHomePage
 from pages.amazon_music_page import AmazonMusicPage
+from pages.alexa_skills_page import AlexaSkillsPage
 from pages.appliances_page import AppliancesPage
 from pages.arts_crafts_page import ArtsCraftsPage
 from pages.audible_page import AudiblePage
@@ -295,6 +296,11 @@ def amazon_home_page(sb_page) -> AmazonHomePage:
 @pytest.fixture
 def amazon_music_page(sb_page) -> AmazonMusicPage:
     return AmazonMusicPage(sb_page)
+
+
+@pytest.fixture
+def alexa_skills_page(sb_page) -> AlexaSkillsPage:
+    return AlexaSkillsPage(sb_page)
 
 
 @pytest.fixture
