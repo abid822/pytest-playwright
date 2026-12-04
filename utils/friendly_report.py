@@ -278,6 +278,10 @@ STORIES: dict[str, dict[str, str]] = {
         "title": "Amazon Kids device shows a price",
         "why": "Opens Amazon Kids, checks the age groups, and checks that a device shows a price.",
     },
+    "test_alexa_skill_shows_a_price": {
+        "title": "Alexa Skill shows a price",
+        "why": "Opens Alexa Skills, checks the skill sections, and checks that a skill shows a price.",
+    },
     "test_search_result_shows_title_price_and_add_to_cart": {
         "title": "Product page shows a title, price, and Add to cart",
         "why": "Searches for batteries, opens the first result, and checks the title, price, and Add to cart.",
@@ -347,6 +351,7 @@ MARKER_LABELS = {
     "prime": "Amazon Prime",
     "resale": "Amazon Resale",
     "trade_in": "Amazon Trade-In",
+    "alexa_skills": "Alexa Skills",
     "ci_skip": "Skipped in CI",
     "chromium_only": "Chromium baseline",
     "desktop_only": "Desktop only",
