@@ -15,6 +15,7 @@ from config.settings import (
 )
 from pages.amazon_custom_page import AmazonCustomPage
 from pages.amazon_devices_page import AmazonDevicesPage
+from pages.amazon_kids_page import AmazonKidsPage
 from pages.amazon_home_page import AmazonHomePage
 from pages.amazon_music_page import AmazonMusicPage
 from pages.appliances_page import AppliancesPage
@@ -279,6 +280,11 @@ def amazon_custom_page(sb_page) -> AmazonCustomPage:
 @pytest.fixture
 def amazon_devices_page(sb_page) -> AmazonDevicesPage:
     return AmazonDevicesPage(sb_page)
+
+
+@pytest.fixture
+def amazon_kids_page(sb_page) -> AmazonKidsPage:
+    return AmazonKidsPage(sb_page)
 
 
 @pytest.fixture
