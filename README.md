@@ -15,7 +15,7 @@ Amazon is a live site. When the continue-shopping check shows an "I am human" ch
 - `BROWSER` selects Chromium, Firefox, or WebKit. Chromium is the default.
 - A failed test saves a Playwright trace under `test-results/traces/`. Open the zip at https://trace.playwright.dev. A passing test discards the trace.
 - `--device desktop` (the default) keeps the 1280×720 viewport. `--device mobile` emulates an iPhone 14. Tests marked `desktop_only` are skipped on mobile.
-- GitHub Actions runs that same suite on all three browsers.
+- GitHub Actions runs that same suite on all three browsers. A `Jenkinsfile` runs it the same way in Docker.
 
 ## Layout
 
