@@ -13,6 +13,7 @@ Amazon is a live site. When the continue-shopping check shows an "I am human" ch
 - Every run writes a plain-language HTML report and a pytest-html debug report.
 - `pytest -n auto` runs tests in parallel. Each worker launches its own browser, and the reports are merged at the end.
 - `BROWSER` selects Chromium, Firefox, or WebKit. Chromium is the default.
+- `pytest --headed` runs the tests with a visible browser window.
 - A failed test saves a Playwright trace under `test-results/traces/`. Open the zip at https://trace.playwright.dev. A passing test discards the trace.
 - `--device desktop` (the default) keeps the 1280×720 viewport. `--device mobile` emulates an iPhone 14. Tests marked `desktop_only` are skipped on mobile.
 - GitHub Actions runs that same suite on all three browsers. A `Jenkinsfile` runs it the same way in Docker.
