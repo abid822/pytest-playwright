@@ -230,3 +230,5 @@ Tip: run a single test with `pytest -k <name>` to keep feedback quick.
 Tip: use `pytest --collect-only -q` to list the available tests.
 
 Tip: use `pytest -x` to stop at the first failure.
+
+Tip: use `pytest -v` for one line per test result.
