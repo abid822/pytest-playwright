@@ -223,3 +223,6 @@ With `pytest -n`, the worker id is the xdist name (`gw0`, `gw1`, ...), for examp
 Open the zip at https://trace.playwright.dev. Drag the file onto the page. The viewer shows each action, the page snapshot, and the source line.
 
 Author: Abidur Chowdhury, [abidur.net](https://abidur.net)
+
+
+Tip: run a single test with `pytest -k <name>` to keep feedback quick.
