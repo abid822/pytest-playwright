@@ -246,3 +246,5 @@ Tip: use `pytest --durations=3` to see the three slowest tests.
 Tip: use `pytest --co -q` to list tests without running them.
 
 Tip: use `pytest -rs` to see why tests were skipped.
+
+Tip: use `pytest --tb=short` for shorter tracebacks.
