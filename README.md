@@ -236,3 +236,5 @@ Tip: use `pytest -v` for one line per test result.
 Tip: use `pytest --lf` to re-run only the tests that failed last time.
 
 Tip: use `pytest -q` for quieter output.
+
+Tip: use `pytest -s` to show print output while tests run.
