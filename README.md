@@ -238,3 +238,5 @@ Tip: use `pytest --lf` to re-run only the tests that failed last time.
 Tip: use `pytest -q` for quieter output.
 
 Tip: use `pytest -s` to show print output while tests run.
+
+Tip: use `pytest --maxfail=2` to stop after two failures.
