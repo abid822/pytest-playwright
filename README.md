@@ -240,3 +240,5 @@ Tip: use `pytest -q` for quieter output.
 Tip: use `pytest -s` to show print output while tests run.
 
 Tip: use `pytest --maxfail=2` to stop after two failures.
+
+Tip: use `pytest --durations=3` to see the three slowest tests.
