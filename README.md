@@ -262,3 +262,5 @@ Tip: use `pytest --version` to check which pytest version is installed.
 Tip: use `pytest --help` to list all available command-line options.
 
 Tip: use `pytest --co` to collect tests without running them.
+
+Tip: use `pytest --strict-markers` to catch misspelled marker names.
