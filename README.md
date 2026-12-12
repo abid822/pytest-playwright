@@ -250,3 +250,5 @@ Tip: use `pytest -rs` to see why tests were skipped.
 Tip: use `pytest --tb=short` for shorter tracebacks.
 
 Tip: use `pytest --tb=line` to show one line per failure.
+
+Tip: use `pytest --showlocals` to print local variables in tracebacks.
