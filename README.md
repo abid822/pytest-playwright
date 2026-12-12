@@ -256,3 +256,5 @@ Tip: use `pytest --showlocals` to print local variables in tracebacks.
 Tip: use `pytest --setup-show` to see fixture setup and teardown order.
 
 Tip: use `pytest --lf --ff` to run last failures first, then the rest.
+
+Tip: use `pytest --version` to check which pytest version is installed.
