@@ -254,3 +254,5 @@ Tip: use `pytest --tb=line` to show one line per failure.
 Tip: use `pytest --showlocals` to print local variables in tracebacks.
 
 Tip: use `pytest --setup-show` to see fixture setup and teardown order.
+
+Tip: use `pytest --lf --ff` to run last failures first, then the rest.
