@@ -258,3 +258,5 @@ Tip: use `pytest --setup-show` to see fixture setup and teardown order.
 Tip: use `pytest --lf --ff` to run last failures first, then the rest.
 
 Tip: use `pytest --version` to check which pytest version is installed.
+
+Tip: use `pytest --help` to list all available command-line options.
