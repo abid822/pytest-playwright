@@ -272,3 +272,5 @@ Tip: use `pytest -q` for quieter output.
 Tip: use `pytest -v` for verbose test names.
 
 Tip: use `pytest -k name` to run tests matching a name.
+
+Tip: use `pytest --collect-only` to list tests without running them.
