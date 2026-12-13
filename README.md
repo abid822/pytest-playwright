@@ -270,3 +270,5 @@ Tip: use `pytest -x` to stop at the first failure.
 Tip: use `pytest -q` for quieter output.
 
 Tip: use `pytest -v` for verbose test names.
+
+Tip: use `pytest -k name` to run tests matching a name.
