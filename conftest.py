@@ -28,6 +28,7 @@ from pages.beauty_page import BeautyPage
 from pages.bestsellers_page import BestSellersPage
 from pages.books_page import BooksPage
 from pages.camera_photo_page import CameraPhotoPage
+from pages.cart_page import CartPage
 from pages.cds_vinyl_page import CDsVinylPage
 from pages.apps_page import AppsPage
 from pages.cell_phones_page import CellPhonesPage
@@ -54,6 +55,7 @@ from pages.home_page import HomePage
 from pages.new_releases_page import NewReleasesPage
 from pages.registry_page import RegistryPage
 from pages.location_page import LocationPage
+from pages.logo_page import LogoPage
 from pages.login_page import LoginPage
 from pages.search_results_page import SearchResultsPage
 from pages.sell_page import SellPage
@@ -206,6 +208,16 @@ def sb_page(browser_context_managed, request):
 @pytest.fixture
 def home_page(sb_page) -> HomePage:
     return HomePage(sb_page)
+
+
+@pytest.fixture
+def cart_page(sb_page) -> CartPage:
+    return CartPage(sb_page)
+
+
+@pytest.fixture
+def logo_page(sb_page) -> LogoPage:
+    return LogoPage(sb_page)
 
 
 @pytest.fixture
