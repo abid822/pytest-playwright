@@ -18,6 +18,14 @@ STORIES: dict[str, dict[str, str]] = {
         "title": "Cheap USB-C cable in the cart",
         "why": "Searches for a USB-C charging cable and confirms the header cart is no longer empty.",
     },
+    "test_header_cart_opens_an_empty_cart": {
+        "title": "Header cart opens an empty cart",
+        "why": "Opens the header cart on a fresh session and checks that the cart is empty.",
+    },
+    "test_logo_returns_to_home": {
+        "title": "Header logo returns to home",
+        "why": "Opens a page that is not home, clicks the header logo, and checks the home search box.",
+    },
     "test_nav_container": {
         "title": "Top navigation is on the page",
         "why": "Opens Amazon home and checks that the header tab strip is visible with more than a few links.",
@@ -293,6 +301,7 @@ MARKER_LABELS = {
     "login": "Sign-in",
     "login_visual": "Sign-in screenshot",
     "cart": "Cart",
+    "logo": "Logo",
     "tabs": "Navigation",
     "automotive": "Automotive",
     "search": "Search",
