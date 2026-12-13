@@ -264,3 +264,5 @@ Tip: use `pytest --help` to list all available command-line options.
 Tip: use `pytest --co` to collect tests without running them.
 
 Tip: use `pytest --strict-markers` to catch misspelled marker names.
+
+Tip: use `pytest -x` to stop at the first failure.
