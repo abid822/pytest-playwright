@@ -268,3 +268,5 @@ Tip: use `pytest --strict-markers` to catch misspelled marker names.
 Tip: use `pytest -x` to stop at the first failure.
 
 Tip: use `pytest -q` for quieter output.
+
+Tip: use `pytest -v` for verbose test names.
