@@ -279,3 +279,6 @@ Tip: use `pytest --collect-only` to list tests without running them.
 
 
 All tests are run with pytest.
+
+
+The `baselines/` folder holds the saved screenshot used by the sign-in visual check.
