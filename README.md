@@ -285,3 +285,4 @@ The `baselines/` folder holds the saved screenshot used by the sign-in visual ch
 
 
 The `.env.example` file holds sample values for the environment variables.
+The `pytest.ini` file sets the test path, the markers, and the pytest-html report.
