@@ -3,3 +3,6 @@ def test_sanity_string_upper():
 
 def test_sanity_list_length():
     assert len([1, 2, 3]) == 3
+
+def test_sanity_string_upper_1213():
+    assert "abc".upper() == "ABC"
