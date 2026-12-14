@@ -282,3 +282,6 @@ All tests are run with pytest.
 
 
 The `baselines/` folder holds the saved screenshot used by the sign-in visual check.
+
+
+The `.env.example` file holds sample values for the environment variables.
