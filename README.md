@@ -298,3 +298,6 @@ Tip: use `pytest -s` to show print output while tests run.
 
 Tip: use `pytest --tb=short` for shorter failure tracebacks.
 
+
+Tip: use `pytest --co -q` to list test names without running them.
+
