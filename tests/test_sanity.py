@@ -6,3 +6,8 @@ def test_sanity_list_length():
 
 def test_sanity_string_upper_1213():
     assert "abc".upper() == "ABC"
+
+def test_sanity_dict_keys_1214():
+    assert sorted({"b": 2, "a": 1}.keys()) == ["a", "b"]
+
+
