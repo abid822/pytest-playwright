@@ -295,3 +295,6 @@ Tip: use `pytest --lf` to rerun only the tests that failed last time.
 
 Tip: use `pytest -s` to show print output while tests run.
 
+
+Tip: use `pytest --tb=short` for shorter failure tracebacks.
+
