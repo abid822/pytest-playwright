@@ -290,3 +290,5 @@ The `pytest.ini` file sets the test path, the markers, and the pytest-html repor
 The `data/` folder holds `hamburger_menu.json`, which lists the All menu labels.
 
 Tip: use `pytest --maxfail=2` to stop after two failures.
+
+Tip: use `pytest --lf` to rerun only the tests that failed last time.
