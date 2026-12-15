@@ -301,3 +301,5 @@ Tip: use `pytest --tb=short` for shorter failure tracebacks.
 
 Tip: use `pytest --co -q` to list test names without running them.
 
+
+Tip: use `pytest --durations=3` to show the three slowest tests.
