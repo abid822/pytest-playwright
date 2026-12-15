@@ -288,3 +288,5 @@ The `.env.example` file holds sample values for the environment variables.
 The `pytest.ini` file sets the test path, the markers, and the pytest-html report.
 
 The `data/` folder holds `hamburger_menu.json`, which lists the All menu labels.
+
+Tip: use `pytest --maxfail=2` to stop after two failures.
