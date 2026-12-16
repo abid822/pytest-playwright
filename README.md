@@ -309,3 +309,6 @@ Tip: use `pytest --tb=no` to hide tracebacks.
 
 Tip: use `pytest --tb=line` for one-line failure tracebacks.
 
+
+
+Tip: use `pytest -ra` to show a summary of skipped, failed, and error tests.
