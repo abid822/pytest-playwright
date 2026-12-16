@@ -312,3 +312,5 @@ Tip: use `pytest --tb=line` for one-line failure tracebacks.
 
 
 Tip: use `pytest -ra` to show a summary of skipped, failed, and error tests.
+
+Tip: use `pytest --cache-show` to show cached values from the last run.
