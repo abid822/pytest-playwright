@@ -62,6 +62,10 @@ STORIES: dict[str, dict[str, str]] = {
         "title": "4 Stars & Up keeps highly rated results",
         "why": "Searches for a water bottle, applies 4 Stars & Up, and checks the filter stays selected with ratings of 4 or higher.",
     },
+    "test_search_sort_price_low_to_high": {
+        "title": "Search sorts by Price: Low to High",
+        "why": "Searches for a USB-C cable, chooses Price: Low to High, and checks the sort stays selected with results still listed.",
+    },
     "test_search_suggestions_open_a_matching_result": {
         "title": "Search suggestions open a matching result",
         "why": "Types a search prefix, checks the suggestion list, and opens one suggestion.",
