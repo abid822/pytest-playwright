@@ -319,3 +319,6 @@ Tip: use `pytest --durations=0` to show how long every test took.
 
 Tip: use `pytest --markers` to list the registered markers.
 
+
+Tip: use `pytest --fixtures` to list the available fixtures.
+
