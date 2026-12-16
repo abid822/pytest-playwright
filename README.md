@@ -316,3 +316,6 @@ Tip: use `pytest -ra` to show a summary of skipped, failed, and error tests.
 Tip: use `pytest --cache-show` to show cached values from the last run.
 
 Tip: use `pytest --durations=0` to show how long every test took.
+
+Tip: use `pytest --markers` to list the registered markers.
+
