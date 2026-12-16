@@ -11,3 +11,7 @@ def test_sanity_dict_keys_1214():
     assert sorted({"b": 2, "a": 1}.keys()) == ["a", "b"]
 
 
+
+
+def test_sanity_set_length_1215():
+    assert len({1, 2, 3}) == 3
