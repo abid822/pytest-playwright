@@ -303,3 +303,6 @@ Tip: use `pytest --co -q` to list test names without running them.
 
 
 Tip: use `pytest --durations=3` to show the three slowest tests.
+
+
+Tip: use `pytest --tb=no` to hide tracebacks.
