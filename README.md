@@ -306,3 +306,6 @@ Tip: use `pytest --durations=3` to show the three slowest tests.
 
 
 Tip: use `pytest --tb=no` to hide tracebacks.
+
+Tip: use `pytest --tb=line` for one-line failure tracebacks.
+
