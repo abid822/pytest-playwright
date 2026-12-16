@@ -322,3 +322,5 @@ Tip: use `pytest --markers` to list the registered markers.
 
 Tip: use `pytest --fixtures` to list the available fixtures.
 
+Tip: use `pytest --disable-warnings` to hide warning summaries.
+
