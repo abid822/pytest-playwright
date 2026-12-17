@@ -54,6 +54,18 @@ class SearchResultsPage(BasePage):
             expect(self.page).to_have_url(re.compile(r"price-asc-rank|s=price-asc"))
         expect(self.results.first).to_be_visible()
 
+    def expect_sorted_by_price_low_to_high(self) -> None:
+        # The results URL keeps Price: Low to High, and the Sort by control shows it.
+        self.dismiss_continue_shopping()
+        expect(self.page).to_have_url(re.compile(r"[?&]s=price-asc-rank(?:&|$)"))
+        native = self.page.locator(SearchLocators.SORT_SELECT)
+        expect(native).to_be_attached()
+        expect(native).to_have_value("price-asc-rank")
+        prompt = self.page.locator(SearchLocators.SORT_PROMPT).first
+        expect(prompt).to_be_visible()
+        expect(prompt).to_have_text(re.compile(r"^\s*Price:\s*Low to High\s*$", re.I))
+        expect(self.results.first).to_be_visible()
+
     def _dismiss_continue_shopping(self) -> None:
         # Fresh sessions sometimes land on a continue-shopping check
         self.dismiss_continue_shopping()
