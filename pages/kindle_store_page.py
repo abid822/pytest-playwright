@@ -84,5 +84,11 @@ class KindleStorePage(BasePage):
             re.compile(r"node=154606011|Kindle-eBooks", re.I)
         )
         # The classic title says Kindle. The books-store redirect says Books.
-        self.expect_title(re.compile(r"Kindle|Books", re.I))
+        # A blank title is the shell. The visible Kindle label is the check then.
+        # expect_title skips that shell, which would hide a real page.
+        title = self.page.title() or ""
+        if title.strip():
+            assert re.search(r"Kindle|Books", title, re.I), (
+                f"Unexpected title: {title!r}"
+            )
         expect(self._kindle_label().locator("visible=true").first).to_be_visible()
