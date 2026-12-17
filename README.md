@@ -326,3 +326,6 @@ Tip: use `pytest --disable-warnings` to hide warning summaries.
 
 
 Tip: use `pytest --trace-config` to show where the active configuration came from.
+
+
+Tip: use `pytest --tb=long` to show full tracebacks.
