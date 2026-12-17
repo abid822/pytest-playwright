@@ -15,3 +15,9 @@ def test_sanity_dict_keys_1214():
 
 def test_sanity_set_length_1215():
     assert len({1, 2, 3}) == 3
+
+
+def test_sanity_tuple_length_1216():
+    assert len((1, 2, 3, 4)) == 4
+
+
