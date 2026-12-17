@@ -324,3 +324,5 @@ Tip: use `pytest --fixtures` to list the available fixtures.
 
 Tip: use `pytest --disable-warnings` to hide warning summaries.
 
+
+Tip: use `pytest --trace-config` to show where the active configuration came from.
