@@ -21,3 +21,9 @@ def test_sanity_tuple_length_1216():
     assert len((1, 2, 3, 4)) == 4
 
 
+
+
+def test_sanity_range_length_1217():
+    assert len(range(5)) == 5
+
+
