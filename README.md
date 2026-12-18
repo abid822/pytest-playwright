@@ -334,3 +334,5 @@ Tip: use `pytest -rA` to show a summary for all tests, including passes.
 
 Tip: use `pytest --setup-show` to show fixtures used by each test.
 
+
+Tip: use `pytest -x` to stop at the first failing test.
