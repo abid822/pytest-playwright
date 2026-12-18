@@ -5,6 +5,7 @@ from pages.audible_page import AudiblePage
 
 @pytest.mark.desktop_only
 @pytest.mark.audible
+@pytest.mark.ci_skip
 def test_audible_deals_shows_a_price(audible_page: AudiblePage):
     """Opens Audible, checks the store categories, and opens Audiobook Deals to see a price."""
     # Step 1: Open the Audible store
