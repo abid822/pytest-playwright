@@ -53,6 +53,7 @@ from pages.health_household_page import HealthHouseholdPage
 from pages.gift_cards_page import GiftCardsPage
 from pages.grocery_page import GroceryPage
 from pages.home_page import HomePage
+from pages.movers_and_shakers_page import MoversAndShakersPage
 from pages.new_releases_page import NewReleasesPage
 from pages.registry_page import RegistryPage
 from pages.location_page import LocationPage
@@ -444,6 +445,11 @@ def health_household_page(sb_page) -> HealthHouseholdPage:
 @pytest.fixture
 def grocery_page(sb_page) -> GroceryPage:
     return GroceryPage(sb_page)
+
+
+@pytest.fixture
+def movers_and_shakers_page(sb_page) -> MoversAndShakersPage:
+    return MoversAndShakersPage(sb_page)
 
 
 @pytest.fixture
