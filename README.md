@@ -331,3 +331,6 @@ Tip: use `pytest --trace-config` to show where the active configuration came fro
 Tip: use `pytest --tb=long` to show full tracebacks.
 
 Tip: use `pytest -rA` to show a summary for all tests, including passes.
+
+Tip: use `pytest --setup-show` to show fixtures used by each test.
+
