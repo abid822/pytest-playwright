@@ -340,3 +340,6 @@ Tip: use `pytest -x` to stop at the first failing test.
 
 
 Tip: use `pytest --cache-clear` to clear the cache before the run.
+
+Tip: use `pytest --color=no` to turn off colored output.
+
