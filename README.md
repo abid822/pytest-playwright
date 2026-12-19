@@ -343,3 +343,6 @@ Tip: use `pytest --cache-clear` to clear the cache before the run.
 
 Tip: use `pytest --color=no` to turn off colored output.
 
+
+
+Tip: use `pytest -rf` to show a summary of failed tests.
