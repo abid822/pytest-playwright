@@ -348,3 +348,6 @@ Tip: use `pytest --color=no` to turn off colored output.
 Tip: use `pytest -rf` to show a summary of failed tests.
 
 Tip: use `pytest --color=yes` to force colored output.
+
+Tip: use `pytest --color=auto` to color output only when writing to a terminal.
+
