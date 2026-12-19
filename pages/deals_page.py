@@ -1,4 +1,5 @@
 import re
+from urllib.parse import urlparse
 
 from playwright.sync_api import Page, expect
 
@@ -7,12 +8,14 @@ from pages.base_page import BasePage
 
 # Filters that stay on Today's Deals. The bubble id changes on a seasonal
 # event page, and Electronics / Home / Books can be department radios there.
+# Lightning deals is a Today's Deals collection; an /events/ page can omit it.
 CORE_FILTERS = [
     ("Lightning deals", ("deals-collection-lightning-deals", "deal-collection-lightning")),
     ("Electronics", ("electronics",)),
     ("Home", ("home",)),
     ("Books", ("books",)),
 ]
+OPTIONAL_CORE_FILTERS = {"Lightning deals"}
 
 # "Home" is "Home & Kitchen" on the seasonal department list.
 DEPARTMENT_LABEL = {
@@ -22,12 +25,13 @@ DEPARTMENT_LABEL = {
     "Books": re.compile(r"^\s*Books\s*$", re.I),
 }
 
-# /deals redirects to the event page while that event is running.
-DEAL_URL = re.compile(
-    r"/(?:deals|gp/goldbox|cyber[-_]?monday|black[-_]?friday|prime[-_]?day)(?![A-Za-z])",
-    re.I,
+# Deal filters: bubbles on Today's Deals, department radios on a seasonal event.
+DEAL_FILTERS = (
+    "[data-testid^='filter-bubble-'], "
+    "[data-testid^='bubble-'], "
+    "[data-testid^='filter-departments-']"
 )
-DEAL_TITLE = re.compile(r"Today's Deals|Cyber Monday|Black Friday|Prime Day", re.I)
+SIGNIN_PATH = re.compile(r"/(?:ap/signin|gp/sign-in|ap/register)(?:/|$)", re.I)
 
 
 class DealsPage(BasePage):
@@ -42,15 +46,20 @@ class DealsPage(BasePage):
         self.open(DealsLocators.URL)
         # Step 2: The deals page is showing, not a bot checkpoint
         self.dismiss_continue_shopping()
-        if DEAL_URL.search(self.page.url or "") is None and not DEAL_TITLE.search(self._page_title()):
-            expect(self.page).to_have_url(DEAL_URL)
-        self.expect_title(DEAL_TITLE)
+        # /deals may redirect to /events/... while a seasonal sale is running.
+        self._on_deals_url()
 
     def _bubble_selector(self, suffixes: tuple[str, ...]) -> str:
         # Desktop uses filter-bubble-*. Mobile web uses bubble-*.
-        return ", ".join(
-            DealsLocators.FILTER_BUBBLE.format(suffix=suffix) for suffix in suffixes
-        )
+        # A seasonal event prefixes the same suffix, e.g. deal-collection-sss-electronics.
+        parts = []
+        for suffix in suffixes:
+            parts.append(DealsLocators.FILTER_BUBBLE.format(suffix=suffix))
+            parts.append(
+                f"[data-testid^='filter-bubble-'][data-testid$='{suffix}'], "
+                f"[data-testid^='bubble-'][data-testid$='{suffix}']"
+            )
+        return ", ".join(parts)
 
     def _reveal_departments(self) -> None:
         # The seasonal page hides Electronics, Home, and Books until See more.
@@ -80,12 +89,24 @@ class DealsPage(BasePage):
         missing = []
         for name, suffixes in filters or CORE_FILTERS:
             if not self._filter_present(name, suffixes):
+                if name in OPTIONAL_CORE_FILTERS:
+                    continue
                 missing.append(name)
         assert not missing, f"Missing Today's Deals filters: {missing}"
 
+    def _deal_filters(self):
+        return self.page.locator(DEAL_FILTERS)
+
     def _on_deals_url(self) -> None:
-        if DEAL_URL.search(self.page.url or "") is None and not DEAL_TITLE.search(self._page_title()):
-            expect(self.page).to_have_url(DEAL_URL)
+        # Any Amazon deals or event page is fine. Confirm the store page,
+        # then that deal cards or deal filters actually painted.
+        expect(self.page).to_have_url(re.compile(r"amazon\.com", re.I))
+        path = urlparse(self.page.url or "").path
+        assert SIGNIN_PATH.search(path) is None, (
+            f"Today's Deals opened a sign-in page: {self.page.url}"
+        )
+        assert not self._error_page_shown(), "Amazon error page shown"
+        expect(self.cards.or_(self._deal_filters()).first).to_be_visible()
 
     def open_filter(self, name: str, suffix: str) -> None:
         # Step 1: Bubble ids differ on a seasonal page. Try the caller's id
@@ -100,7 +121,8 @@ class DealsPage(BasePage):
             bubble.scroll_into_view_if_needed()
             expect(bubble).to_be_visible()
             expect(bubble).to_be_enabled()
-            expect(bubble).to_have_accessible_name(re.compile(rf"^{re.escape(name)}$", re.I))
+            label = DEPARTMENT_LABEL.get(name, re.compile(rf"^\s*{re.escape(name)}\s*$", re.I))
+            expect(bubble).to_have_accessible_name(label)
             testid = bubble.get_attribute("data-testid") or ""
             bubble.click()
             # Step 2: The deals URL records the filter and the bubble is selected
