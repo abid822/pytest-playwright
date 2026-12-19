@@ -27,3 +27,8 @@ def test_sanity_range_length_1217():
     assert len(range(5)) == 5
 
 
+
+def test_sanity_sorted_numbers_1218():
+    assert sorted([3, 1, 2]) == [1, 2, 3]
+
+
