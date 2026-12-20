@@ -54,6 +54,7 @@ from pages.gift_cards_page import GiftCardsPage
 from pages.grocery_page import GroceryPage
 from pages.home_page import HomePage
 from pages.movers_and_shakers_page import MoversAndShakersPage
+from pages.most_gifted_page import MostGiftedPage
 from pages.most_wished_for_page import MostWishedForPage
 from pages.new_releases_page import NewReleasesPage
 from pages.registry_page import RegistryPage
@@ -451,6 +452,11 @@ def grocery_page(sb_page) -> GroceryPage:
 @pytest.fixture
 def movers_and_shakers_page(sb_page) -> MoversAndShakersPage:
     return MoversAndShakersPage(sb_page)
+
+
+@pytest.fixture
+def most_gifted_page(sb_page) -> MostGiftedPage:
+    return MostGiftedPage(sb_page)
 
 
 @pytest.fixture
