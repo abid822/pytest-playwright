@@ -31,4 +31,5 @@ def test_sanity_range_length_1217():
 def test_sanity_sorted_numbers_1218():
     assert sorted([3, 1, 2]) == [1, 2, 3]
 
-
+def test_sanity_reversed_list_1220():
+                assert list(reversed([1, 2, 3])) == [3, 2, 1]
