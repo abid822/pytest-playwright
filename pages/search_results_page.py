@@ -329,6 +329,126 @@ class SearchResultsPage(BasePage):
         expect(self.page.locator(SearchLocators.SEARCH_INPUT).first).to_have_value(query)
         expect(self.results.first).to_be_visible()
 
+    def _brand_refinement_pattern(self):
+        # Brand filters land in rh= as p_89 or p_123, encoded or plain.
+        return re.compile(r"p_(?:89|123)(?:%3A|:)", re.I)
+
+    def _brands_section(self):
+        return self.page.locator(SearchLocators.BRANDS_REFINEMENTS)
+
+    def _brand_clear_link(self):
+        return self.page.locator(SearchLocators.BRAND_CLEAR_LINK)
+
+    def _first_visible_brand_link(self):
+        # Walk the Brands list. Later rows stay hidden until See more.
+        brands = self._brands_section()
+        expect(brands).to_be_visible()
+        links = brands.locator("a.s-navigation-item").filter(
+            has=self.page.locator(".s-navigation-checkbox, .a-checkbox")
+        )
+        total = min(links.count(), 20)
+        for i in range(total):
+            link = links.nth(i)
+            try:
+                if not link.is_visible():
+                    continue
+            except Exception:
+                continue
+            href = link.get_attribute("href") or ""
+            label = link.get_attribute("aria-label") or ""
+            if re.search(r"Apply .+ filter", label, re.I) or self._brand_refinement_pattern().search(href):
+                return link
+        return None
+
+    def filter_by_first_visible_brand(self) -> None:
+        # Step 1: Open the first visible brand in the Brands refinement section
+        link = self._first_visible_brand_link()
+        assert link is not None, "No visible brand filter in the Brands section"
+        link.scroll_into_view_if_needed()
+        expect(link).to_be_visible()
+        href = link.get_attribute("href") or ""
+        match = re.search(r"[?&]rh=([^&]+)", href)
+        assert match, "Brand filter has no refinement"
+        refinement = unquote(match.group(1))
+        parts = re.search(r"p_(89|123):([^|&]+)", refinement)
+        assert parts, f"Brand refinement is not a brand filter: {refinement}"
+        brand_key = parts.group(1)
+        brand_id = parts.group(2)
+        query = self.page.locator(SearchLocators.SEARCH_INPUT).first.input_value()
+        link.click()
+        # Step 2: The results URL keeps that brand refinement
+        pattern = re.compile(rf"p_{brand_key}(?:%3A|:){re.escape(brand_id)}")
+        try:
+            expect(self.page).to_have_url(pattern, timeout=8000)
+        except AssertionError:
+            target = href if href.startswith("http") else "https://www.amazon.com" + href
+            self.page.goto(target, wait_until="domcontentloaded")
+        self.wait_for_page_load()
+        self.dismiss_continue_shopping()
+        expect(self.page).to_have_url(pattern)
+        expect(self.page).to_have_url(re.compile(r"[?&](?:k|field-keywords)=", re.I))
+        if query:
+            expect(self.page.locator(SearchLocators.SEARCH_INPUT).first).to_have_value(query)
+        expect(self.results.first).to_be_visible()
+
+    def expect_brand_filter_applied(self) -> None:
+        # The URL keeps a brand refinement. Brands shows Clear and/or a checked box.
+        expect(self.page).to_have_url(self._brand_refinement_pattern())
+        brands = self._brands_section()
+        expect(brands).to_be_visible()
+        clear = self._brand_clear_link()
+        selected = brands.locator("a.s-navigation-item[aria-current='true']")
+        checked = brands.locator("input[type='checkbox'][checked]")
+        clear_visible = False
+        selected_visible = False
+        checked_visible = False
+        try:
+            clear_visible = clear.count() > 0 and clear.first.is_visible()
+        except Exception:
+            clear_visible = False
+        try:
+            selected_visible = selected.count() > 0 and selected.first.is_visible()
+        except Exception:
+            selected_visible = False
+        try:
+            checked_visible = checked.count() > 0
+        except Exception:
+            checked_visible = False
+        assert clear_visible or selected_visible or checked_visible, (
+            "Brands section does not show an active filter"
+        )
+        expect(self.results.first).to_be_visible()
+
+    def clear_brand_filter(self) -> None:
+        # Step 1: Clear the Brands refinement
+        clear = self._brand_clear_link()
+        expect(clear.first).to_be_visible()
+        clear.first.scroll_into_view_if_needed()
+        href = clear.first.get_attribute("href") or ""
+        query = self.page.locator(SearchLocators.SEARCH_INPUT).first.input_value()
+        clear.first.click()
+        # Step 2: The brand refinement leaves the URL
+        try:
+            expect(self.page).not_to_have_url(self._brand_refinement_pattern(), timeout=8000)
+        except AssertionError:
+            if href:
+                target = href if href.startswith("http") else "https://www.amazon.com" + href
+                self.page.goto(target, wait_until="domcontentloaded")
+        self.wait_for_page_load()
+        self.dismiss_continue_shopping()
+        expect(self.page).not_to_have_url(self._brand_refinement_pattern())
+        expect(self.page).to_have_url(re.compile(r"[?&](?:k|field-keywords)=", re.I))
+        if query:
+            expect(self.page.locator(SearchLocators.SEARCH_INPUT).first).to_have_value(query)
+        expect(self.results.first).to_be_visible()
+
+    def expect_brand_filter_cleared(self) -> None:
+        # Brand refinement is gone, Clear is hidden, and result cards remain.
+        expect(self.page).not_to_have_url(self._brand_refinement_pattern())
+        clear = self._brand_clear_link()
+        expect(clear).to_have_count(0)
+        expect(self.results.first).to_be_visible()
+
     def search_from_home(self, query: str) -> None:
         # Step 1: Open Amazon home
         self.open()

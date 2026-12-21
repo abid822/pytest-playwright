@@ -36,6 +36,11 @@ class SearchLocators:
     # Books is search-alias=stripbooks. The short label sits beside the select.
     DEPARTMENT_SELECT = "#searchDropdownBox"
     DEPARTMENT_LABEL = "#nav-search-label-id"
+    # Left nav Brands refinement. Brand links apply or remove a p_89 / p_123 filter.
+    BRANDS_REFINEMENTS = "#brandsRefinements"
+    BRAND_FILTER_LINK = "#brandsRefinements a.s-navigation-item"
+    # Shown in the Brands section after a brand is selected.
+    BRAND_CLEAR_LINK = "#brandsRefinements a.s-navigation-clear-link"
 
 
 class LanguageLocators:
