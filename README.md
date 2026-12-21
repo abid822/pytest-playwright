@@ -353,3 +353,6 @@ Tip: use `pytest --color=yes` to force colored output.
 
 Tip: use `pytest --color=auto` to color output only when writing to a terminal.
 
+
+Tip: use `pytest -vv` to show full test names and more detailed diffs.
+
