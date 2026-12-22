@@ -15,6 +15,15 @@ class SearchLocators:
     PRICE_WHOLE = ".a-price-whole"
     ADD_TO_CART_BUTTON = "button:has-text('Add to cart')"
     SORT_SELECT = "#s-result-sort-select"  # Featured / Price: Low to High
+    # Visible Sort by button beside the hidden native select.
+    SORT_BUTTON = "xpath=following-sibling::span[contains(@class,'a-button')][1]"
+    # Current choice shown on that button ("Featured", "Avg. Customer Review", ...).
+    SORT_PROMPT = (
+        "xpath=following-sibling::span[contains(@class,'a-button')][1]"
+        "//span[contains(@class,'a-button-text')]"
+    )
+    # Options in the open Sort by popover.
+    SORT_POPOVER_LINK = ".a-popover a.a-dropdown-link, a.a-dropdown-link"
     RESULT_TITLE = "h2"  # product title inside a result card
     # aria-label is "Go to page 2", "Go to page 3", ...
     PAGINATION_PAGE_LINK = "a.s-pagination-item[aria-label='Go to page {}']"

@@ -54,6 +54,72 @@ class SearchResultsPage(BasePage):
             expect(self.page).to_have_url(re.compile(r"price-asc-rank|s=price-asc"))
         expect(self.results.first).to_be_visible()
 
+    def _sort_select(self):
+        return self.page.locator(SearchLocators.SORT_SELECT).first
+
+    def _sort_url_pattern(self, value: str):
+        return re.compile(rf"[?&]s={re.escape(value)}(?:&|#|$)")
+
+    def _sort_selection_matches(self, label: str, value: str) -> bool:
+        # The visible Sort by prompt or the native select value. Either one is enough.
+        native = self._sort_select()
+        native_value = ""
+        try:
+            native_value = native.input_value()
+        except Exception:
+            native_value = ""
+        if native_value == value:
+            return True
+        prompt = native.locator(SearchLocators.SORT_PROMPT)
+        prompt_text = ""
+        try:
+            if prompt.count() and prompt.first.is_visible():
+                prompt_text = " ".join((prompt.first.inner_text() or "").split())
+        except Exception:
+            prompt_text = ""
+        return label.lower() in prompt_text.lower()
+
+    def sort_by_option(self, label: str, value: str) -> None:
+        # Step 1: Open the visible Sort by control next to the hidden native <select>
+        native = self._sort_select()
+        expect(native).to_be_attached()
+        visible_sort = native.locator(SearchLocators.SORT_BUTTON)
+        expect(visible_sort).to_be_visible()
+        visible_sort.scroll_into_view_if_needed()
+        visible_sort.click()
+        # Step 2: Choose that option from the popover (or the native select)
+        popover_option = self.page.locator(SearchLocators.SORT_POPOVER_LINK).filter(
+            has_text=re.compile(rf"^\s*{re.escape(label)}\s*$", re.I)
+        )
+        try:
+            popover_option.first.wait_for(state="visible", timeout=4000)
+            popover_option.first.click()
+        except Exception:
+            native.select_option(value)
+        # Step 3: If the widget did not change the URL, follow the option's data-url
+        pattern = self._sort_url_pattern(value)
+        try:
+            expect(self.page).to_have_url(pattern, timeout=8000)
+        except AssertionError:
+            href = native.locator(f"option[value='{value}']").first.get_attribute("data-url")
+            assert href, f"{label} option has no data-url"
+            if href.startswith("/"):
+                href = "https://www.amazon.com" + href
+            self.page.goto(href, wait_until="domcontentloaded")
+            expect(self.page).to_have_url(pattern)
+        self.wait_for_page_load()
+        self.dismiss_continue_shopping()
+        expect(self.page).to_have_url(pattern)
+        expect(self.results.first).to_be_visible()
+
+    def expect_sort_selected(self, label: str, value: str) -> None:
+        # The results URL keeps that sort, the control shows it, and cards stay visible.
+        expect(self.page).to_have_url(self._sort_url_pattern(value))
+        assert self._sort_selection_matches(label, value), (
+            f"Sort by does not show {label!r} ({value})"
+        )
+        expect(self.results.first).to_be_visible()
+
     def _dismiss_continue_shopping(self) -> None:
         # Fresh sessions sometimes land on a continue-shopping check
         self.dismiss_continue_shopping()
