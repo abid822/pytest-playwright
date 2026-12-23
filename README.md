@@ -359,3 +359,4 @@ Tip: use `pytest -vv` to show full test names and more detailed diffs.
 
 Tip: use `pytest --sw` to stop on the first failure and continue from that test on the next run.
 
+Tip: use `pytest --full-trace` to show the full Python traceback on errors.
