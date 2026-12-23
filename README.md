@@ -362,3 +362,5 @@ Tip: use `pytest --sw` to stop on the first failure and continue from that test 
 Tip: use `pytest --full-trace` to show the full Python traceback on errors.
 
 Tip: use `pytest --pdb` to drop into the debugger when a test fails.
+
+Tip: use `pytest --no-header` to hide the pytest header.
