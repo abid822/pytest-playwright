@@ -37,3 +37,9 @@ def test_sanity_reversed_list_1220():
 
 def test_sanity_string_lower_1221():
     assert "ABC".lower() == "abc"
+
+
+def test_sanity_string_strip_1222():
+    assert "  abc  ".strip() == "abc"
+
+
