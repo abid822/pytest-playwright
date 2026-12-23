@@ -367,3 +367,7 @@ Tip: use `pytest --no-header` to hide the pytest header.
 
 
 Tip: use `pytest --noconftest` to skip loading conftest.py files.
+
+
+Tip: use `pytest -rx` to show a summary of xfailed and xpassed tests.
+
