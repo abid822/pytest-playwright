@@ -43,3 +43,9 @@ def test_sanity_string_strip_1222():
     assert "  abc  ".strip() == "abc"
 
 
+
+
+def test_sanity_string_split_1223():
+    assert "a b c".split() == ["a", "b", "c"]
+
+
