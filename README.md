@@ -379,3 +379,6 @@ Tip: use `pytest -rp` to show a summary of passed tests.
 
 
 Tip: use `pytest --durations=5` to show the five slowest tests.
+
+
+Tip: use `pytest --junitxml=report.xml` to write a JUnit XML report.
