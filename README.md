@@ -382,3 +382,5 @@ Tip: use `pytest --durations=5` to show the five slowest tests.
 
 
 Tip: use `pytest --junitxml=report.xml` to write a JUnit XML report.
+
+Tip: use `pytest --log-cli-level=INFO` to show log messages while tests run.
