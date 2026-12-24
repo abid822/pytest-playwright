@@ -371,3 +371,5 @@ Tip: use `pytest --noconftest` to skip loading conftest.py files.
 
 Tip: use `pytest -rx` to show a summary of xfailed and xpassed tests.
 
+Tip: use `pytest -rw` to show warnings in the terminal summary.
+
