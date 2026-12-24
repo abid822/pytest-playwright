@@ -376,3 +376,6 @@ Tip: use `pytest -rw` to show warnings in the terminal summary.
 
 
 Tip: use `pytest -rp` to show a summary of passed tests.
+
+
+Tip: use `pytest --durations=5` to show the five slowest tests.
