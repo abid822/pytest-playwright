@@ -25,3 +25,31 @@ class CartLocators:
         "#sc-active-cart [data-a-selector='decrement'], "
         "[data-name='Active Items'] button[data-a-selector='decrement']"
     )
+    # Plus on the modern quantity stepper.
+    INCREMENT = (
+        "button[data-a-selector='increment'], "
+        "button[data-action='a-stepper-increment'], "
+        "[data-a-selector='increment']"
+    )
+    # Visible quantity on the stepper or the classic dropdown prompt.
+    QUANTITY_VALUE = (
+        "[data-a-selector='value'], "
+        "[data-action='a-stepper-value'], "
+        ".a-dropdown-prompt, "
+        "span.sc-product-quantity, "
+        ".sc-action-quantity .a-dropdown-prompt"
+    )
+    # Classic cart quantity dropdown.
+    QUANTITY_SELECT = (
+        "select[name='quantity'], "
+        "select[name^='quantity'], "
+        "select.sc-quantity-textfield, "
+        "#quantity"
+    )
+    # Active-cart subtotal, e.g. "Subtotal (2 items):".
+    SUBTOTAL_LABEL = (
+        "#sc-subtotal-label-activecart, "
+        "#sc-subtotal-label-buybox, "
+        "#sc-subtotal-label-activecart .sc-subtotal, "
+        "[data-name='Subtotals'] #sc-subtotal-label-activecart"
+    )

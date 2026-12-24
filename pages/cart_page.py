@@ -20,6 +20,8 @@ class CartPage(BasePage):
         self.active_items = page.locator(CartLocators.ACTIVE_ITEM)
         self.delete_input = page.locator(CartLocators.DELETE_INPUT)
         self.delete_trash = page.locator(CartLocators.DELETE_TRASH)
+        self.subtotal_label = page.locator(CartLocators.SUBTOTAL_LABEL)
+        self._expected_item_quantity = 0
 
     def open_from_header(self) -> None:
         # Step 1: Open Amazon home and wait for the search box
@@ -64,6 +66,66 @@ class CartPage(BasePage):
         expect(self.page).to_have_url(re.compile(r"cart", re.I))
         expect(self.active_items.first).to_be_visible()
         assert self.active_items.count() >= 1, "Cart listed no active items"
+
+    def cart_badge_count(self) -> int:
+        # Header badge (#nav-cart-count) as an integer.
+        expect(self.cart_count).to_be_visible()
+        return self._cart_badge_count()
+
+    def first_item_quantity(self) -> int:
+        # Quantity shown on the first active cart line.
+        item = self.active_items.first
+        expect(item).to_be_visible()
+        quantity = self._read_item_quantity(item)
+        assert quantity >= 1, "First cart item has no readable quantity"
+        return quantity
+
+    def increment_first_item_quantity(self) -> None:
+        # Raise the first active item by 1. Prefer the + stepper, then the dropdown.
+        self.wait_for_page_load()
+        self.dismiss_continue_shopping()
+        self._dismiss_cart_overlays()
+        item = self.active_items.first
+        expect(item).to_be_visible()
+        before_qty = self.first_item_quantity()
+        before_badge = self._cart_badge_count()
+        self._expected_item_quantity = before_qty + 1
+        increment = self._visible_increment_control(item)
+        if increment is not None:
+            increment.scroll_into_view_if_needed()
+            expect(increment).to_be_visible()
+            increment.click()
+        else:
+            self._select_item_quantity(item, before_qty + 1)
+        self.wait_for_page_load()
+        self.dismiss_continue_shopping()
+        expected_badge = before_badge + 1
+        try:
+            expect(self.cart_count).to_have_text(
+                re.compile(rf"^\s*{expected_badge}\s*$"), timeout=12000
+            )
+        except AssertionError:
+            # Ajax can leave the old badge until the cart page is loaded again.
+            self.page.reload(wait_until="domcontentloaded")
+            self.wait_for_page_load()
+            self.dismiss_continue_shopping()
+            expect(self.page).to_have_url(re.compile(r"cart", re.I))
+            expect(self.active_items.first).to_be_visible()
+
+    def expect_quantity_increased(self, previous_badge: int) -> None:
+        # Badge is previous + 1, the line quantity matches, and the subtotal
+        # names that item count when Amazon shows the label.
+        expected = previous_badge + 1
+        expect(self.page).to_have_url(re.compile(r"cart", re.I))
+        expect(self.cart_count).to_be_visible()
+        expect(self.cart_count).to_have_text(re.compile(rf"^\s*{expected}\s*$"))
+        expect(self.active_items.first).to_be_visible()
+        shown = self.first_item_quantity()
+        target = self._expected_item_quantity or expected
+        assert shown == target, (
+            f"First item quantity is {shown}, expected {target}"
+        )
+        self._expect_subtotal_item_count(expected)
 
     def remove_first_item(self) -> None:
         # Click Delete or the trash decrement, then reload so the empty cart renders.
@@ -137,3 +199,133 @@ class CartPage(BasePage):
         except Exception:
             return None
         return None
+
+    def _visible_increment_control(self, item):
+        increment = item.locator(CartLocators.INCREMENT)
+        try:
+            count = increment.count()
+        except Exception:
+            count = 0
+        for i in range(count):
+            control = increment.nth(i)
+            try:
+                if control.is_visible() and control.is_enabled():
+                    return control
+            except Exception:
+                continue
+        named = item.get_by_role(
+            "button", name=re.compile(r"Increase quantity|Add one|increment", re.I)
+        )
+        try:
+            if named.count() and named.first.is_visible():
+                return named.first
+        except Exception:
+            return None
+        return None
+
+    def _read_item_quantity(self, item) -> int:
+        values = item.locator(CartLocators.QUANTITY_VALUE)
+        try:
+            total = min(values.count(), 8)
+        except Exception:
+            total = 0
+        for i in range(total):
+            node = values.nth(i)
+            try:
+                if not node.is_visible():
+                    continue
+            except Exception:
+                continue
+            text = " ".join((node.inner_text() or node.text_content() or "").split())
+            found = re.search(r"\d+", text)
+            if found:
+                return int(found.group(0))
+        select = item.locator(CartLocators.QUANTITY_SELECT)
+        try:
+            if select.count():
+                raw = (select.first.input_value() or "").strip()
+                if raw.isdigit():
+                    return int(raw)
+        except Exception:
+            pass
+        labeled = item.locator(
+            "[aria-label*='Quantity'], [aria-label*='quantity'], "
+            "button[data-a-selector='increment']"
+        )
+        try:
+            total = min(labeled.count(), 6)
+        except Exception:
+            total = 0
+        for i in range(total):
+            label = labeled.nth(i).get_attribute("aria-label") or ""
+            found = re.search(r"(\d+)", label)
+            if found and re.search(r"quantity", label, re.I):
+                return int(found.group(1))
+        return 0
+
+    def _select_item_quantity(self, item, quantity: int) -> None:
+        # Classic dropdown: native <select>, or the Qty prompt plus an Update button.
+        select = item.locator(CartLocators.QUANTITY_SELECT)
+        try:
+            if select.count() and select.first.is_visible():
+                select.first.select_option(str(quantity))
+                self._click_quantity_update(item)
+                return
+        except Exception:
+            pass
+        prompt = item.locator(CartLocators.QUANTITY_VALUE).first
+        try:
+            if prompt.count() and prompt.is_visible():
+                prompt.click()
+        except Exception:
+            dropdown = item.locator(".a-dropdown-container, span.a-button-dropdown").first
+            expect(dropdown).to_be_visible()
+            dropdown.click()
+        option = self.page.locator(
+            ".a-popover a, a.a-dropdown-link, li.a-dropdown-item a"
+        ).filter(has_text=re.compile(rf"^\s*{quantity}\s*$"))
+        expect(option.first).to_be_visible()
+        option.first.click()
+        self._click_quantity_update(item)
+
+    def _click_quantity_update(self, item) -> None:
+        update = item.get_by_role("button", name=re.compile(r"^Update$", re.I)).or_(
+            item.locator("input[value='Update'], a[data-action='update']")
+        )
+        try:
+            if update.count() and update.first.is_visible():
+                update.first.click()
+        except Exception:
+            return
+
+    def _expect_subtotal_item_count(self, expected: int) -> None:
+        # Only assert when the active-cart subtotal label is on screen.
+        label = self.subtotal_label
+        visible = None
+        try:
+            total = min(label.count(), 6)
+        except Exception:
+            total = 0
+        for i in range(total):
+            node = label.nth(i)
+            try:
+                if node.is_visible():
+                    visible = node
+                    break
+            except Exception:
+                continue
+        if visible is None:
+            fallback = self.page.get_by_text(
+                re.compile(rf"Subtotal\s*\(\s*{expected}\s+items?\s*\)", re.I)
+            )
+            try:
+                if fallback.count() == 0 or not fallback.first.is_visible():
+                    return
+                visible = fallback.first
+            except Exception:
+                return
+        text = " ".join((visible.inner_text() or visible.text_content() or "").split())
+        noun = "item" if expected == 1 else "items"
+        assert re.search(rf"\b{expected}\s+{noun}\b", text, re.I) or re.search(
+            rf"\b{expected}\s+items?\b", text, re.I
+        ), f"Subtotal label {text!r} does not show {expected} items"
