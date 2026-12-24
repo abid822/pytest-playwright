@@ -373,3 +373,6 @@ Tip: use `pytest -rx` to show a summary of xfailed and xpassed tests.
 
 Tip: use `pytest -rw` to show warnings in the terminal summary.
 
+
+
+Tip: use `pytest -rp` to show a summary of passed tests.
