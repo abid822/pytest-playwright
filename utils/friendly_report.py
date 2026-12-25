@@ -294,6 +294,10 @@ STORIES: dict[str, dict[str, str]] = {
         "title": "Product page shows a title, price, and Add to cart",
         "why": "Searches for batteries, opens the first result, and checks the title, price, and Add to cart.",
     },
+    "test_add_to_cart_from_product_detail_page": {
+        "title": "Product detail page add to cart",
+        "why": "Searches for batteries, opens the first result, adds it from the detail page, and checks the cart.",
+    },
 }
 
 MARKER_LABELS = {

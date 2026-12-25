@@ -50,7 +50,7 @@ jobs:
           VIEWPORT_HEIGHT: "720"
         run: |
           if [ "${{ github.event_name }}" = "pull_request" ]; then
-            pytest -n auto --reruns 1 tests/test_most_gifted.py tests/test_most_wished_for.py tests/test_movers_and_shakers.py tests/test_kindle_store.py tests/test_sell.py tests/test_login.py::test_invalid_login tests/test_search_brand_filter.py tests/test_search_sort.py tests/test_cart_remove.py tests/test_cart_quantity.py
+            pytest -n auto --reruns 1 tests/test_most_gifted.py tests/test_most_wished_for.py tests/test_movers_and_shakers.py tests/test_kindle_store.py tests/test_sell.py tests/test_login.py::test_invalid_login tests/test_search_brand_filter.py tests/test_search_sort.py tests/test_cart_remove.py tests/test_cart_quantity.py tests/test_product_add_to_cart.py
           else
             pytest -n auto -m "not ci_skip" --reruns 1
           fi

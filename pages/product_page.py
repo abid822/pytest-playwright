@@ -78,3 +78,135 @@ class ProductPage(BasePage):
 
         add = self.page.locator(ProductLocators.ADD_TO_CART).first
         expect(add).to_be_visible()
+
+    def expect_title_and_add_to_cart(self) -> None:
+        # The desktop buy box shows a title and Add to cart.
+        expect(self.page).to_have_url(re.compile(r"/dp/"))
+        title = self.page.locator(ProductLocators.TITLE).first
+        expect(title).to_be_visible()
+        text = " ".join((title.inner_text() or "").split())
+        assert len(text) > 3, f"Product title is empty: {text!r}"
+        add = self._add_to_cart_control()
+        expect(add).to_be_visible()
+
+    def _first_visible(self, locator, limit: int = 8):
+        total = min(locator.count(), limit)
+        for i in range(total):
+            item = locator.nth(i)
+            try:
+                if item.is_visible() and item.is_enabled():
+                    return item
+            except Exception:
+                continue
+        return None
+
+    def _add_to_cart_control(self):
+        labeled = self.page.locator(ProductLocators.ADD_TO_CART)
+        visible = self._first_visible(labeled)
+        if visible is not None:
+            return visible
+        by_role = self.page.get_by_role(
+            "button", name=re.compile(r"^Add to cart$", re.I)
+        )
+        visible_role = self._first_visible(by_role)
+        if visible_role is not None:
+            return visible_role
+        submit = self.page.locator(ProductLocators.ADD_TO_CART_SUBMIT)
+        visible_submit = self._first_visible(submit)
+        if visible_submit is not None:
+            return visible_submit
+        return labeled.first
+
+    def _protection_dismiss_control(self):
+        named = self.page.get_by_role(
+            "button",
+            name=re.compile(
+                r"No thanks|No, thanks|Skip|Decline coverage|Continue without",
+                re.I,
+            ),
+        )
+        visible_named = self._first_visible(named)
+        if visible_named is not None:
+            return visible_named
+        links = self.page.get_by_role(
+            "link",
+            name=re.compile(r"No thanks|No, thanks|Skip|Decline coverage", re.I),
+        )
+        visible_link = self._first_visible(links)
+        if visible_link is not None:
+            return visible_link
+        loc = self.page.locator(ProductLocators.PROTECTION_DISMISS)
+        return self._first_visible(loc)
+
+    def dismiss_protection_plan(self) -> None:
+        # Optional warranty or protection side sheet. Missing sheet is fine.
+        for _ in range(3):
+            control = self._protection_dismiss_control()
+            if control is None:
+                return
+            try:
+                control.click(timeout=4000)
+            except Exception:
+                return
+            self.wait_for_page_load()
+            self.dismiss_continue_shopping()
+
+    def add_to_cart(self) -> None:
+        # Step 1: Title and Add to cart are on the detail page
+        self.expect_title_and_add_to_cart()
+        add = self._add_to_cart_control()
+        add.scroll_into_view_if_needed()
+        try:
+            expect(add).to_be_visible()
+            expect(add).to_be_enabled()
+            add.click()
+        except Exception:
+            add.click(force=True, timeout=5000)
+        # Step 2: Wait for the confirmation, then drop a protection plan if shown
+        self.wait_for_page_load()
+        self.dismiss_continue_shopping()
+        self.dismiss_protection_plan()
+
+    def _confirmation_url(self) -> bool:
+        url = (self.page.url or "").lower()
+        return any(
+            part in url
+            for part in ("/cart", "smart-wagon", "/gp/huc/", "huc/view")
+        )
+
+    def _added_to_cart_text_visible(self) -> bool:
+        heading = self.page.get_by_text(
+            re.compile(r"Added to (?:your )?Cart", re.I)
+        )
+        try:
+            return heading.count() > 0 and heading.first.is_visible()
+        except Exception:
+            return False
+
+    def expect_added_to_cart(self) -> None:
+        # Added to Cart copy, or the cart / smart-wagon confirmation view.
+        self.wait_for_page_load()
+        self.dismiss_continue_shopping()
+        self.dismiss_protection_plan()
+        confirmation = self.page.locator(ProductLocators.ADDED_TO_CART)
+        try:
+            if self._confirmation_url() or self._added_to_cart_text_visible():
+                return
+            expect(confirmation.first).to_be_visible(timeout=8000)
+            return
+        except AssertionError:
+            pass
+        self.dismiss_protection_plan()
+        if self._confirmation_url() or self._added_to_cart_text_visible():
+            return
+        go = self.page.get_by_role(
+            "link", name=re.compile(r"^Go to Cart$", re.I)
+        )
+        try:
+            expect(go.first).to_be_visible(timeout=5000)
+            return
+        except AssertionError:
+            pass
+        expect(
+            self.page.get_by_text(re.compile(r"Added to (?:your )?Cart", re.I)).first
+        ).to_be_visible()
