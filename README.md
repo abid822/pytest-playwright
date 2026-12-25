@@ -390,3 +390,4 @@ Tip: use `pytest --log-cli-level=DEBUG` to show debug log messages while tests r
 
 Tip: use `pytest --basetemp=tmp` to put temporary test files in a tmp directory.
 Tip: use `pytest --collect-only` to list collected tests without running them.
+Tip: use `pytest --strict-config` to treat unknown configuration options as errors.
