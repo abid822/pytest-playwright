@@ -393,3 +393,5 @@ Tip: use `pytest --collect-only` to list collected tests without running them.
 Tip: use `pytest --strict-config` to treat unknown configuration options as errors.
 
 Tip: use `pytest --fixtures-per-test` to show the fixtures used by each test.
+
+Tip: use `pytest --log-file=pytest.log` to write log messages to a file.
