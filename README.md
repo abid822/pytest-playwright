@@ -406,3 +406,6 @@ Tip: use `pytest --setup-only` to run fixtures without running the test body.
 Tip: use `pytest --tb=auto` to use the default traceback style.
 
 Tip: use `pytest --tb=native` to show the standard Python traceback.
+
+Tip: use `pytest --no-summary` to hide the test summary.
+
