@@ -21,6 +21,10 @@ class CartPage(BasePage):
         self.delete_input = page.locator(CartLocators.DELETE_INPUT)
         self.delete_trash = page.locator(CartLocators.DELETE_TRASH)
         self.subtotal_label = page.locator(CartLocators.SUBTOTAL_LABEL)
+        self.save_for_later = page.locator(CartLocators.SAVE_FOR_LATER)
+        self.saved_items = page.locator(CartLocators.SAVED_ITEM)
+        self.saved_heading = page.locator(CartLocators.SAVED_HEADING)
+        self.move_to_cart = page.locator(CartLocators.MOVE_TO_CART)
         self._expected_item_quantity = 0
 
     def open_from_header(self) -> None:
@@ -153,6 +157,148 @@ class CartPage(BasePage):
         self.wait_for_page_load()
         self.dismiss_continue_shopping()
         expect(self.page).to_have_url(re.compile(r"cart", re.I))
+
+    def save_first_item_for_later(self) -> None:
+        # Click Save for later on the first active line, then reload so Saved for later renders.
+        self.wait_for_page_load()
+        self.dismiss_continue_shopping()
+        self._dismiss_cart_overlays()
+        expect(self.active_items.first).to_be_visible()
+        control = self._visible_save_for_later_control()
+        assert control is not None, "Cart line item has no Save for later control"
+        control.scroll_into_view_if_needed()
+        expect(control).to_be_visible()
+        control.click()
+        self.wait_for_page_load()
+        self.dismiss_continue_shopping()
+        try:
+            expect(self.cart_count).to_have_text(re.compile(r"^\s*0\s*$"), timeout=12000)
+        except AssertionError:
+            # Ajax can leave the old badge until the cart page is loaded again.
+            pass
+        # Amazon keeps a "was saved" row until the cart page is loaded again.
+        self.page.reload(wait_until="domcontentloaded")
+        self.wait_for_page_load()
+        self.dismiss_continue_shopping()
+        expect(self.page).to_have_url(re.compile(r"cart", re.I))
+
+    def expect_saved_for_later(self) -> None:
+        # Active cart is empty, the badge is 0, and Saved for later lists the item.
+        expect(self.page).to_have_url(re.compile(r"cart", re.I))
+        expect(self.cart_count).to_be_visible()
+        expect(self.cart_count).to_have_text(re.compile(r"^\s*0\s*$"))
+        assert self.active_items.count() == 0, "Active cart still listed an item"
+        heading = self.page.get_by_role(
+            "heading", name=re.compile(r"^Saved for later$", re.I)
+        )
+        expect(heading.first).to_be_visible()
+        saved = self._visible_saved_item()
+        assert saved is not None, "Saved for later listed no items"
+        expect(saved).to_be_visible()
+        move = self._visible_move_to_cart_control()
+        assert move is not None, "Saved for later has no Move to cart control"
+        expect(move).to_be_visible()
+
+    def _visible_save_for_later_control(self):
+        # Prefer the Save for later submit on the active line.
+        try:
+            expect(self.save_for_later.first).to_be_visible(timeout=5000)
+        except AssertionError:
+            pass
+        try:
+            count = self.save_for_later.count()
+        except Exception:
+            count = 0
+        for i in range(count):
+            control = self.save_for_later.nth(i)
+            try:
+                if control.is_visible():
+                    return control
+            except Exception:
+                continue
+        item = self.active_items.first
+        fallback = item.get_by_role(
+            "button", name=re.compile(r"Save for later", re.I)
+        ).or_(
+            item.get_by_role("link", name=re.compile(r"Save for later", re.I))
+        ).or_(
+            item.locator("input[value='Save for later'], [data-action='save-for-later'] input")
+        )
+        try:
+            if fallback.count() and fallback.first.is_visible():
+                return fallback.first
+        except Exception:
+            return None
+        return None
+
+    def _visible_move_to_cart_control(self):
+        try:
+            expect(self.move_to_cart.first).to_be_visible(timeout=5000)
+        except AssertionError:
+            pass
+        try:
+            count = self.move_to_cart.count()
+        except Exception:
+            count = 0
+        for i in range(count):
+            control = self.move_to_cart.nth(i)
+            try:
+                if control.is_visible():
+                    return control
+            except Exception:
+                continue
+        named = self.page.get_by_role("button", name=re.compile(r"Move to cart", re.I)).or_(
+            self.page.locator("input[value='Move to cart']")
+        )
+        try:
+            if named.count() and named.first.is_visible():
+                return named.first
+        except Exception:
+            return None
+        return None
+
+    def _visible_saved_item(self):
+        try:
+            count = self.saved_items.count()
+        except Exception:
+            count = 0
+        for i in range(count):
+            item = self.saved_items.nth(i)
+            try:
+                if item.is_visible():
+                    return item
+            except Exception:
+                continue
+        heading = self.page.get_by_role(
+            "heading", name=re.compile(r"^Saved for later$", re.I)
+        )
+        try:
+            if heading.count() == 0:
+                return None
+        except Exception:
+            return None
+        section = heading.first.locator(
+            "xpath=ancestor::*[@id='sc-saved-cart' or @data-name='Saved Items'][1]"
+        )
+        candidates = section.locator(".sc-list-item, [data-asin], li")
+        try:
+            total = candidates.count()
+        except Exception:
+            total = 0
+        for i in range(total):
+            item = candidates.nth(i)
+            try:
+                if item.is_visible():
+                    return item
+            except Exception:
+                continue
+        product = heading.first.locator("xpath=following::a[contains(@href,'/gp/product/') or contains(@href,'/dp/')][1]")
+        try:
+            if product.count() and product.first.is_visible():
+                return product.first
+        except Exception:
+            return None
+        return None
 
     def _dismiss_cart_overlays(self) -> None:
         skip = self.page.get_by_role(
