@@ -401,3 +401,4 @@ Tip: use `pytest --log-file=pytest.log` to write log messages to a file.
 Tip: use `pytest --rootdir=.` to set the root directory for test collection.
 
 Tip: use `pytest --continue-on-collection-errors` to keep collecting tests after a collection error.
+Tip: use `pytest --setup-only` to run fixtures without running the test body.
