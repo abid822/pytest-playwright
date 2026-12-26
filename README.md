@@ -402,3 +402,5 @@ Tip: use `pytest --rootdir=.` to set the root directory for test collection.
 
 Tip: use `pytest --continue-on-collection-errors` to keep collecting tests after a collection error.
 Tip: use `pytest --setup-only` to run fixtures without running the test body.
+
+Tip: use `pytest --tb=auto` to use the default traceback style.
