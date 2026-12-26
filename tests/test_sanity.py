@@ -53,3 +53,8 @@ def test_sanity_string_split_1223():
 
 def test_sanity_string_join_1224():
     assert "-".join(["a", "b", "c"]) == "a-b-c"
+
+
+
+def test_sanity_string_replace_1225():
+    assert "abc".replace("b", "x") == "axc"
