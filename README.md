@@ -416,3 +416,5 @@ Tip: use `pytest --trace` to drop into the debugger at the start of each test.
 Tip: use `pytest --doctest-modules` to run doctests found in Python modules.
 
 Tip: use `pytest --ignore=tests/test_sanity.py` to skip collecting that file.
+
+Tip: use `pytest --import-mode=importlib` to import test modules with importlib.
