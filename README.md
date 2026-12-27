@@ -421,3 +421,6 @@ Tip: use `pytest --import-mode=importlib` to import test modules with importlib.
 
 
 Tip: use `pytest --nf` to run tests from new files first.
+
+Tip: use `pytest --ff` to run tests that failed last time before the rest.
+
