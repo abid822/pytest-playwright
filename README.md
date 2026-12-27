@@ -418,3 +418,6 @@ Tip: use `pytest --doctest-modules` to run doctests found in Python modules.
 Tip: use `pytest --ignore=tests/test_sanity.py` to skip collecting that file.
 
 Tip: use `pytest --import-mode=importlib` to import test modules with importlib.
+
+
+Tip: use `pytest --nf` to run tests from new files first.
