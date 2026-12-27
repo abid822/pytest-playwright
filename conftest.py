@@ -13,6 +13,7 @@ from config.settings import (
     normalize_device,
     settings,
 )
+from pages.amazon_basics_page import AmazonBasicsPage
 from pages.amazon_custom_page import AmazonCustomPage
 from pages.amazon_devices_page import AmazonDevicesPage
 from pages.amazon_kids_page import AmazonKidsPage
@@ -287,6 +288,11 @@ def pet_supplies_page(sb_page) -> PetSuppliesPage:
 @pytest.fixture
 def product_page(sb_page) -> ProductPage:
     return ProductPage(sb_page)
+
+
+@pytest.fixture
+def amazon_basics_page(sb_page) -> AmazonBasicsPage:
+    return AmazonBasicsPage(sb_page)
 
 
 @pytest.fixture
