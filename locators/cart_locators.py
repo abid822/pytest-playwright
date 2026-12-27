@@ -53,3 +53,43 @@ class CartLocators:
         "#sc-subtotal-label-activecart .sc-subtotal, "
         "[data-name='Subtotals'] #sc-subtotal-label-activecart"
     )
+    # Save for later on an active cart line.
+    SAVE_FOR_LATER = (
+        "#sc-active-cart input[value='Save for later'], "
+        "#sc-active-cart input[name^='submit.save-for-later'], "
+        "#sc-active-cart [data-action='save-for-later'] input, "
+        "#sc-active-cart .sc-action-save-for-later input, "
+        "#sc-active-cart button:has-text('Save for later'), "
+        "[data-name='Active Items'] input[value='Save for later'], "
+        "[data-name='Active Items'] input[name^='submit.save-for-later'], "
+        "[data-name='Active Items'] button:has-text('Save for later')"
+    )
+    # A product row in Saved for later. The active cart is a separate list.
+    SAVED_ITEM = (
+        "#sc-saved-cart .sc-list-item, "
+        "#sc-saved-cart-list .sc-list-item, "
+        "[data-name='Saved Items'] .sc-list-item, "
+        "#sc-saved-cart [data-asin], "
+        "#sc-saved-cart-list [data-asin]"
+    )
+    # Saved for later heading on the cart page.
+    SAVED_HEADING = (
+        "#sc-saved-cart-caption, "
+        "#sc-saved-cart h1, "
+        "#sc-saved-cart h2, "
+        "#sc-saved-cart h3, "
+        "[data-name='Saved Items'] h1, "
+        "[data-name='Saved Items'] h2, "
+        "[data-name='Saved Items'] h3"
+    )
+    # Move to cart on a saved line. The modern cart uses a button.
+    MOVE_TO_CART = (
+        "#sc-saved-cart input[value='Move to cart'], "
+        "#sc-saved-cart input[name^='submit.move-to-cart'], "
+        "#sc-saved-cart [data-action='move-to-cart'] input, "
+        "#sc-saved-cart .sc-action-move-to-cart input, "
+        "#sc-saved-cart button:has-text('Move to cart'), "
+        "[data-name='Saved Items'] input[value='Move to cart'], "
+        "[data-name='Saved Items'] input[name^='submit.move-to-cart'], "
+        "[data-name='Saved Items'] button:has-text('Move to cart')"
+    )
