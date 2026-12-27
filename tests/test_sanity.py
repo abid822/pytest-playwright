@@ -58,3 +58,7 @@ def test_sanity_string_join_1224():
 
 def test_sanity_string_replace_1225():
     assert "abc".replace("b", "x") == "axc"
+
+
+def test_sanity_string_startswith_1226():
+    assert "pytest".startswith("py")
