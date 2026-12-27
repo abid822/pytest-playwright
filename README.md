@@ -409,3 +409,5 @@ Tip: use `pytest --tb=native` to show the standard Python traceback.
 
 Tip: use `pytest --no-summary` to hide the test summary.
 
+
+Tip: use `pytest --trace` to drop into the debugger at the start of each test.
