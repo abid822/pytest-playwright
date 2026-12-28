@@ -440,3 +440,6 @@ Tip: use `pytest --log-cli-level=WARNING` to show warning-level log messages whi
 
 
 Tip: use `pytest --log-level=INFO` to set the logging level for captured logs.
+
+Tip: use `pytest --log-level=DEBUG` to set the captured logging level to debug.
+
