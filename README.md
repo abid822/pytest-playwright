@@ -430,3 +430,6 @@ Tip: use `pytest --confcutdir=tests` to limit conftest.py loading to the tests d
 
 
 Tip: use `pytest --import-mode=prepend` to put the test directory first on sys.path.
+
+Tip: use `pytest --runxfail` to run tests marked xfail as ordinary tests.
+
