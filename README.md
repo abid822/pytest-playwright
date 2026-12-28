@@ -435,3 +435,5 @@ Tip: use `pytest --runxfail` to run tests marked xfail as ordinary tests.
 
 Tip: use `pytest --override-ini=addopts=` to override the addopts setting for one run.
 
+
+Tip: use `pytest --log-cli-level=WARNING` to show warning-level log messages while tests run.
