@@ -62,3 +62,9 @@ def test_sanity_string_replace_1225():
 
 def test_sanity_string_startswith_1226():
     assert "pytest".startswith("py")
+
+
+def test_sanity_string_endswith_1227():
+    assert "pytest".endswith("est")
+
+
