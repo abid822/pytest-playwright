@@ -437,3 +437,6 @@ Tip: use `pytest --override-ini=addopts=` to override the addopts setting for on
 
 
 Tip: use `pytest --log-cli-level=WARNING` to show warning-level log messages while tests run.
+
+
+Tip: use `pytest --log-level=INFO` to set the logging level for captured logs.
