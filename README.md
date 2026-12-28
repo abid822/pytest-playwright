@@ -433,3 +433,5 @@ Tip: use `pytest --import-mode=prepend` to put the test directory first on sys.p
 
 Tip: use `pytest --runxfail` to run tests marked xfail as ordinary tests.
 
+Tip: use `pytest --override-ini=addopts=` to override the addopts setting for one run.
+
