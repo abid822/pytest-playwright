@@ -427,3 +427,6 @@ Tip: use `pytest --ff` to run tests that failed last time before the rest.
 
 
 Tip: use `pytest --confcutdir=tests` to limit conftest.py loading to the tests directory.
+
+
+Tip: use `pytest --import-mode=prepend` to put the test directory first on sys.path.
