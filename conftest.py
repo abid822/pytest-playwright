@@ -29,6 +29,7 @@ from pages.beauty_page import BeautyPage
 from pages.bestsellers_page import BestSellersPage
 from pages.books_page import BooksPage
 from pages.kindle_store_page import KindleStorePage
+from pages.kindle_unlimited_page import KindleUnlimitedPage
 from pages.camera_photo_page import CameraPhotoPage
 from pages.cart_page import CartPage
 from pages.cds_vinyl_page import CDsVinylPage
@@ -368,6 +369,11 @@ def books_page(sb_page) -> BooksPage:
 @pytest.fixture
 def kindle_store_page(sb_page) -> KindleStorePage:
     return KindleStorePage(sb_page)
+
+
+@pytest.fixture
+def kindle_unlimited_page(sb_page) -> KindleUnlimitedPage:
+    return KindleUnlimitedPage(sb_page)
 
 
 @pytest.fixture
