@@ -68,3 +68,7 @@ def test_sanity_string_endswith_1227():
     assert "pytest".endswith("est")
 
 
+def test_sanity_string_count_1228():
+    assert "banana".count("a") == 3
+
+
