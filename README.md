@@ -448,3 +448,5 @@ Tip: use `pytest --log-level=CRITICAL` to set the captured logging level to crit
 Tip: use `pytest --log-level=WARNING` to set the captured logging level to warning.
 
 Tip: use `pytest --log-level=ERROR` to set the captured logging level to error.
+
+Tip: use `pytest --log-cli-level=ERROR` to show error-level log messages while tests run.
