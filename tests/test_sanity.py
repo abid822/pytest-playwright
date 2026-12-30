@@ -72,3 +72,7 @@ def test_sanity_string_count_1228():
     assert "banana".count("a") == 3
 
 
+def test_sanity_string_title_1229():
+    assert "hello world".title() == "Hello World"
+
+
