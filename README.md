@@ -456,3 +456,5 @@ Tip: use `pytest --verbose` to show each test name and its result.
 Tip: use `pytest --log-format="%(levelname)s %(message)s"` to set the format of live log messages.
 
 Tip: use `pytest --log-date-format="%H:%M:%S"` to set the timestamp format of log messages.
+
+Tip: use `pytest --log-file-level=INFO` to set the logging level written to the log file.
