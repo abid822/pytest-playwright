@@ -30,6 +30,7 @@ from pages.bestsellers_page import BestSellersPage
 from pages.books_page import BooksPage
 from pages.kindle_store_page import KindleStorePage
 from pages.kindle_unlimited_page import KindleUnlimitedPage
+from pages.legal_page import LegalPage
 from pages.coupons_page import CouponsPage
 from pages.camera_photo_page import CameraPhotoPage
 from pages.cart_page import CartPage
@@ -440,6 +441,11 @@ def electronics_page(sb_page) -> ElectronicsPage:
 @pytest.fixture
 def footer_page(sb_page) -> FooterPage:
     return FooterPage(sb_page)
+
+
+@pytest.fixture
+def legal_page(sb_page) -> LegalPage:
+    return LegalPage(sb_page)
 
 
 @pytest.fixture
