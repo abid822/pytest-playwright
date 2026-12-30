@@ -452,3 +452,5 @@ Tip: use `pytest --log-level=ERROR` to set the captured logging level to error.
 Tip: use `pytest --log-cli-level=ERROR` to show error-level log messages while tests run.
 
 Tip: use `pytest --verbose` to show each test name and its result.
+
+Tip: use `pytest --log-format="%(levelname)s %(message)s"` to set the format of live log messages.
