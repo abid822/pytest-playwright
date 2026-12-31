@@ -82,6 +82,7 @@ from pages.product_page import ProductPage
 from pages.musical_instruments_page import MusicalInstrumentsPage
 from pages.office_products_page import OfficeProductsPage
 from pages.luxury_page import LuxuryPage
+from pages.climate_pledge_friendly_page import ClimatePledgeFriendlyPage
 from pages.outlet_page import OutletPage
 from pages.movies_tv_page import MoviesTvPage
 from utils.friendly_report import (
@@ -511,6 +512,11 @@ def office_products_page(sb_page) -> OfficeProductsPage:
 @pytest.fixture
 def outlet_page(sb_page) -> OutletPage:
     return OutletPage(sb_page)
+
+
+@pytest.fixture
+def climate_pledge_friendly_page(sb_page) -> ClimatePledgeFriendlyPage:
+    return ClimatePledgeFriendlyPage(sb_page)
 
 
 @pytest.fixture
