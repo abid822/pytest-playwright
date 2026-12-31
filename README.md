@@ -464,3 +464,5 @@ Tip: use `pytest --log-file-level=DEBUG` to set the logging level written to the
 Tip: use `pytest --log-file-level=WARNING` to set the logging level written to the log file to warning.
 
 Tip: use `pytest --log-file-level=ERROR` to set the logging level written to the log file to error.
+
+Tip: use `pytest --log-file-level=CRITICAL` to set the logging level written to the log file to critical.
