@@ -460,3 +460,5 @@ Tip: use `pytest --log-date-format="%H:%M:%S"` to set the timestamp format of lo
 Tip: use `pytest --log-file-level=INFO` to set the logging level written to the log file.
 
 Tip: use `pytest --log-file-level=DEBUG` to set the logging level written to the log file to debug.
+
+Tip: use `pytest --log-file-level=WARNING` to set the logging level written to the log file to warning.
