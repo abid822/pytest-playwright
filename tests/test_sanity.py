@@ -76,3 +76,5 @@ def test_sanity_string_title_1229():
     assert "hello world".title() == "Hello World"
 
 
+def test_sanity_string_capitalize_1230():
+    assert "hello".capitalize() == "Hello"
