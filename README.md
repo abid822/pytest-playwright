@@ -470,3 +470,4 @@ Tip: use `pytest --log-file-level=CRITICAL` to set the logging level written to 
 Tip: use `pytest --log-cli-format="%(levelname)s %(message)s"` to set the format of live log messages.
 
 Tip: use `pytest --log-cli-date-format="%H:%M:%S"` to set the timestamp format of live log messages.
+Tip: use `pytest --code-highlight=no` to turn off syntax highlighting in tracebacks.
