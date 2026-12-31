@@ -468,3 +468,5 @@ Tip: use `pytest --log-file-level=ERROR` to set the logging level written to the
 Tip: use `pytest --log-file-level=CRITICAL` to set the logging level written to the log file to critical.
 
 Tip: use `pytest --log-cli-format="%(levelname)s %(message)s"` to set the format of live log messages.
+
+Tip: use `pytest --log-cli-date-format="%H:%M:%S"` to set the timestamp format of live log messages.
