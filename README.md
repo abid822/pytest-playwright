@@ -477,3 +477,4 @@ Tip: use `pytest --setup-plan` to show which fixtures would run without executin
 Tip: use `pytest --log-cli-level=CRITICAL` to show only critical log messages while tests run.
 
 Tip: use `pytest --log-file-mode=w` to overwrite the log file on each run.
+Tip: use `pytest --log-file-mode=a` to append log messages to the log file.
