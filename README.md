@@ -480,3 +480,4 @@ Tip: use `pytest --log-file-mode=w` to overwrite the log file on each run.
 Tip: use `pytest --log-file-mode=a` to append log messages to the log file.
 
 Tip: use `pytest --show-capture=no` to hide captured output in failure reports.
+Tip: use `pytest --show-capture=stdout` to show captured stdout in failure reports.
