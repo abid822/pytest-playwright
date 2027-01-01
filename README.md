@@ -473,3 +473,5 @@ Tip: use `pytest --log-cli-date-format="%H:%M:%S"` to set the timestamp format o
 Tip: use `pytest --code-highlight=no` to turn off syntax highlighting in tracebacks.
 
 Tip: use `pytest --setup-plan` to show which fixtures would run without executing the tests.
+
+Tip: use `pytest --log-cli-level=CRITICAL` to show only critical log messages while tests run.
