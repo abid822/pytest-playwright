@@ -20,6 +20,7 @@ from pages.amazon_kids_page import AmazonKidsPage
 from pages.amazon_home_page import AmazonHomePage
 from pages.amazon_music_page import AmazonMusicPage
 from pages.amazon_photos_page import AmazonPhotosPage
+from pages.amazon_second_chance_page import AmazonSecondChancePage
 from pages.alexa_skills_page import AlexaSkillsPage
 from pages.appliances_page import AppliancesPage
 from pages.arts_crafts_page import ArtsCraftsPage
@@ -328,6 +329,11 @@ def amazon_music_page(sb_page) -> AmazonMusicPage:
 @pytest.fixture
 def amazon_photos_page(sb_page) -> AmazonPhotosPage:
     return AmazonPhotosPage(sb_page)
+
+
+@pytest.fixture
+def amazon_second_chance_page(sb_page) -> AmazonSecondChancePage:
+    return AmazonSecondChancePage(sb_page)
 
 
 @pytest.fixture
