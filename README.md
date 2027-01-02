@@ -488,3 +488,5 @@ Tip: use `pytest --show-capture=all` to show all captured output in failure repo
 Tip: use `pytest --exitfirst` to stop the run after the first failure.
 
 Tip: use `pytest --stepwise` to stop at the first failure and continue from that test on the next run.
+
+Tip: use `pytest --stepwise-skip` to skip the first failing test and continue stepwise from the next one.
