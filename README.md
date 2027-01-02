@@ -486,3 +486,5 @@ Tip: use `pytest --show-capture=stderr` to show captured stderr in failure repor
 Tip: use `pytest --show-capture=all` to show all captured output in failure reports.
 
 Tip: use `pytest --exitfirst` to stop the run after the first failure.
+
+Tip: use `pytest --stepwise` to stop at the first failure and continue from that test on the next run.
