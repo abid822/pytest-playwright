@@ -482,3 +482,5 @@ Tip: use `pytest --log-file-mode=a` to append log messages to the log file.
 Tip: use `pytest --show-capture=no` to hide captured output in failure reports.
 Tip: use `pytest --show-capture=stdout` to show captured stdout in failure reports.
 Tip: use `pytest --show-capture=stderr` to show captured stderr in failure reports.
+
+Tip: use `pytest --show-capture=all` to show all captured output in failure reports.
