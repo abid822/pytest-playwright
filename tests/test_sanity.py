@@ -82,3 +82,7 @@ def test_sanity_string_capitalize_1230():
 
 def test_sanity_string_swapcase_1231():
     assert "Hello".swapcase() == "hELLO"
+
+
+def test_sanity_string_casefold_0101():
+    assert "Hello".casefold() == "hello"
